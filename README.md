@@ -1,186 +1,46 @@
-# Automação de Interação com reCAPTCHA Demo utilizando Selenium
+# RecaptchaBot — automação web com Selenium
 
-Projeto simples desenvolvido em Python utilizando Selenium WebDriver para automatizar a abertura de uma página de demonstração do reCAPTCHA v2 e realizar a interação com o elemento na interface.
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-4-43B02A?logo=selenium&logoColor=white)
 
-Este projeto possui finalidade educacional para demonstrar conceitos de automação web, localização de elementos e sincronização de carregamento de páginas.
+Script de estudo em Python que abre a página **pública de demonstração** do reCAPTCHA v2, espera o widget carregar e clica no checkbox.
 
----
+O objetivo é praticar os pontos que mais quebram automações web:
 
-## Objetivo
+- **Esperas explícitas** (`WebDriverWait`) em vez de `sleep`
+- **Troca de contexto para iframes**, já que o checkbox do reCAPTCHA vive dentro de um
+- **Tratamento de timeout** e fechamento correto do navegador
+- Execução **headless** para rodar em servidor/CI
 
-Demonstrar o uso do Selenium para:
+> O projeto não resolve nem burla o desafio de imagens do reCAPTCHA. Ele só interage com o checkbox numa página feita para testes.
 
-- Inicializar um navegador automatizado
-- Navegar para uma página web
-- Aguardar carregamento de elementos dinamicamente
-- Localizar componentes HTML
-- Realizar interações automatizadas
-
----
-
-## Tecnologias utilizadas
-
-- Python 3
-- Selenium
-- ChromeDriver
-- Google Chrome
-
----
-
-## Estrutura do projeto
-
-```bash
-automacao-recaptcha/
-│
-├── app.py
-└── requirements.txt
-```
-
----
-
-## Funcionamento
-
-A aplicação executa o seguinte fluxo:
-
-1. Inicializa o navegador Google Chrome.
-2. Acessa a página de demonstração do reCAPTCHA v2.
-3. Aguarda o carregamento do elemento utilizando espera explícita.
-4. Localiza o componente reCAPTCHA pelo atributo `ID`.
-5. Realiza a interação automática no elemento.
-
-Fluxo representado:
+## Fluxo
 
 ```text
-Inicialização navegador
-        ↓
-Acesso à página
-        ↓
-Espera carregamento
-        ↓
-Busca elemento HTML
-        ↓
-Interação automática
+Abre o Chrome → acessa a demo → espera o iframe → entra no iframe
+→ espera o checkbox ficar clicável → clica → fecha o navegador
 ```
 
----
+## Como rodar
 
-## Código principal
-
-```python
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-
-
-driver = webdriver.Chrome()
-
-driver.get("https://2captcha.com/pt/demo/recaptcha-v2")
-
-recaptcha = WebDriverWait(driver, 10).until(
-    EC.element_to_be_clickable((By.ID, "g-recaptcha"))
-)
-
-recaptcha.click()
-```
-
----
-
-## Bibliotecas utilizadas
-
-### Selenium
-
-Utilizado para automação e controle do navegador.
-
-Instalação:
+Pré-requisitos: Python 3.10+ e Google Chrome. O ChromeDriver é baixado automaticamente pelo Selenium Manager.
 
 ```bash
-pip install selenium
-```
-
----
-
-## Como executar o projeto
-
-### Pré-requisitos
-
-Instale:
-
-- Python 3
-- Google Chrome
-- ChromeDriver compatível com sua versão do navegador
-
----
-
-### Clonar repositório
-
-```bash
-git clone https://github.com/seu-usuario/automacao-recaptcha.git
-```
-
-Entre na pasta:
-
-```bash
-cd automacao-recaptcha
-```
-
----
-
-### Instalar dependências
-
-```bash
+git clone https://github.com/enzonagashima/RecaptchaBot.git
+cd RecaptchaBot
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+
+python app.py              # abre a janela do Chrome
+python app.py --headless   # sem janela
 ```
 
-ou
+## Próximos passos
 
-```bash
-pip install selenium
-```
-
----
-
-### Executar aplicação
-
-```bash
-python app.py
-```
+- Page Object Model para separar seletores do fluxo
+- Logs estruturados
+- Teste automatizado com `pytest`
 
 ---
 
-## Conceitos aplicados
-
-✔ Automação Web
-
-✔ Selenium WebDriver
-
-✔ Espera explícita (Explicit Wait)
-
-✔ Manipulação de elementos HTML
-
-✔ Interação com navegador
-
-✔ Sincronização de carregamento de página
-
----
-
-## Melhorias futuras
-
-- Adicionar tratamento de exceções
-- Implementar logs de execução
-- Utilizar Page Object Model (POM)
-- Adicionar suporte para execução headless
-- Implementar configuração via variáveis de ambiente
-- Criar testes automatizados
-
----
-
-## Observações
-
-Este projeto utiliza uma página pública de demonstração do reCAPTCHA exclusivamente para fins de estudo e aprendizado em automação web.
-
----
-
-## Autor
-
-Sodré Miranda Lopes Moreira
+Feito por [Enzo Hideki](https://github.com/enzonagashima).
